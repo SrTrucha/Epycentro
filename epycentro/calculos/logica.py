@@ -1,6 +1,5 @@
 import math
 
-# Suelos de combo box a valores numericos
 SUELOS = {
     "roca": 0.001,
     "dura": 0.002,
@@ -9,7 +8,7 @@ SUELOS = {
     "blando": 0.008
 }
 
-# Validaciones de entrada
+# Valicacion entrada
 def parse_float(valor, defecto=0.0):
     try:
         return float(valor)
@@ -22,7 +21,7 @@ def parse_int(valor, defecto=0):
     except:
         return defecto
 
-# Operaciones matemáticas
+# Operaciones matematicas necesarias
 def magnitud_a_energia(magnitud):
     return 10 ** (1.5 * magnitud)
 
@@ -34,6 +33,7 @@ def radio_onda(tiempo, velocidad=3.5):
 
 # Llamar desde main
 def calcular_simulacion(magnitud_txt, tiempo_txt, tipo_suelo, profundidad_txt=None):
+
     # Text box a número
     magnitud = parse_float(magnitud_txt)
     tiempo = parse_float(tiempo_txt)
@@ -46,7 +46,7 @@ def calcular_simulacion(magnitud_txt, tiempo_txt, tipo_suelo, profundidad_txt=No
     energia = magnitud_a_energia(magnitud)
     radio = radio_onda(tiempo)
 
-    # datos que se van a graficar
+    # Datos que se van a graficar
     datos = []
     for d in range(0, int(radio)):
         intensidad = intensidad_con_distancia(energia, d, k)
